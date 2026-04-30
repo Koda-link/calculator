@@ -13,7 +13,11 @@
 }
 
 #display{
-    flex: 1 0 20%;
+    flex: 1 0 19%;
+    width: 77%;
+    margin: 1%;
+    font-size: 2.5em;
+    font-family: monospace;
 }
 .mainval{
     flex: 1 0 80%;
@@ -28,17 +32,18 @@
 .number div{
     flex: 1 0 33%;
 }
-
 button{
     flex: 1  0 15%; 
     margin: 5%;
 }
-#resdit{
+
+#aboveC{
     height: 75%;
 }
 #equal{
     margin-top: -80%;
 }
 #clear{
-    margin-right: -95%;
+    margin-left: -95%;
+    max-height: 22%;
 }
