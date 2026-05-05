@@ -1,6 +1,6 @@
 let display = document.querySelector(`#display`);
-let btnum = document.querySelectorAll(`.n`);
-let btnop = document.querySelectorAll(`.op`);
+let number = document.querySelectorAll(`.n`);
+let operator = document.querySelectorAll(`.op`);
 
 let equal = document.getElementById(`equal`);
 let back = document.getElementById(`back`);
@@ -9,79 +9,83 @@ let clear = document.getElementById(`clear`);
 let a = ``;
 let op;
 let b = ``;
+let result;
 let count = 0;
 
-let result = ``;
-// for(let i = 0 ; i < btnum.length ; i++){
-//     btnum[i].addEventListener(`click`, () => {
-//         display.value += btnum[i].textContent;
-//         a = display.value;
-//     });
-// }
-
-btnum.forEach((btn, i) => 
-    btnum[i].addEventListener(`click`, () => {
+number.forEach((btn, i) => 
+    number[i].addEventListener(`click`, () => {
         switch(count){
             case 0:
                 count++;
-                a = btnum[i].textContent;
-                display.value = btnum[i].textContent;   
+                a = number[i].textContent;
+                display.value = number[i].textContent;   
                 break;
             case 1:
-                a += btnum[i].textContent;
-                display.value += btnum[i].textContent;                 
+                a += number[i].textContent;
+                display.value += number[i].textContent;                 
                 break;
             case 2:
                 count++;
-                b = btnum[i].textContent;
-                display.value += btnum[i].textContent;                      
+                b = number[i].textContent;
+                display.value += number[i].textContent;                      
                 break;
             case 3:
-                b += btnum[i].textContent;
-                display.value += btnum[i].textContent;                  
+                b += number[i].textContent;
+                display.value += number[i].textContent;                  
+                break;
+            case 4:
+                a = number[i].textContent;
+                display.value = number[i].textContent;
+                count = 1;                
                 break;
         }
     })
 );
 
-btnop.forEach((btn, i) => 
-    btnop[i].addEventListener(`click`, () => {
-        
+operator.forEach((btn, i) => 
+    operator[i].addEventListener(`click`, () => {
         if(count === 1){
-            op = btnop[i].getAttribute(`id`);
-            display.value += btnop[i].textContent;
+            op = operator[i].getAttribute(`id`);
+            display.value += operator[i].textContent;
             count++;
         }
         else if(count === 2){
-            op = btnop[i].getAttribute(`id`);
+            op = operator[i].getAttribute(`id`);
             display.value = display.value.substring(0, display.value.length - 1);
-            display.value += btnop[i].textContent;
+            display.value += operator[i].textContent;
         }
-        // else if(count === 3){
-
-        // }
-
+        else if(count === 3 || count === 4){
+            maths();
+            a = display.value;
+            op = operator[i].getAttribute(`id`);
+            display.value += operator[i].textContent;
+            count = 2;
+        }
     })
 );
 
 function maths(){
-    a = Number(a);
-    b = Number(b);
+    if(count === 3){
+        a = Number(a);
+        b = Number(b);
 
-    switch(op){
-        case `plus`:
-            result = `${a + b}`;
-            break;
-        case `minus`:
-            result = `${a - (b)}`;
-            break;
-        case `multi`:
-            result = `${a * b}`; 
-            break;
-        case `divide`:
-            result = `${a / b}`;
-            break;                                    
+        switch(op){
+            case `plus`:
+                result = a + b;
+                break;
+            case `minus`:
+                result = a - (b);
+                break;
+            case `multi`:
+                result = a * b; 
+                break;
+            case `divide`:
+                result = a / b;
+                break;                                    
+        }
+        display.value = result;
+        count++; 
     }
-    display.value = result; 
 };
+
 equal.addEventListener(`click`, maths);
