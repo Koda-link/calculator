@@ -89,3 +89,11 @@ function maths(){
 };
 
 equal.addEventListener(`click`, maths);
+clear.addEventListener(`click`, () => {
+    display.value = ``;
+    count = 0;
+    a = ``;
+    op = ``;
+    b = ``;
+    result = ``;
+});
