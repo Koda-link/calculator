@@ -7,7 +7,7 @@ let back = document.getElementById(`back`);
 let clear = document.getElementById(`clear`);
 
 let a = ``;
-let op;
+let op = ``;
 let b = ``;
 let result;
 let count = 0;
@@ -97,3 +97,23 @@ clear.addEventListener(`click`, () => {
     b = ``;
     result = ``;
 });
+back.addEventListener(`click`, () => {
+    display.value = display.value.substring(0, display.value.length - 1);
+
+    if(count === 3){
+        b = b.substring(0, b.length - 1);
+        if(b === ``){count--;}
+    }
+    else if(count === 2 && display.value.includes(`+`) === false
+                    && display.value.includes(`-`) === false
+                    && display.value.includes(`×`) === false
+                    && display.value.includes(`÷`) === false){
+        op = ``;
+        count--;
+    }
+    else if(count === 1){
+        a =  a.substring(0, a.length - 1);
+        if(a === ``){count--;}      
+    }
+});
+
