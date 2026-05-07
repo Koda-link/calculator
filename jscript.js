@@ -1,6 +1,7 @@
 let display = document.querySelector(`#display`);
 let number = document.querySelectorAll(`.n`);
 let operator = document.querySelectorAll(`.op`);
+let decimal = document.getElementById(`decimal`);
 
 let equal = document.getElementById(`equal`);
 let back = document.getElementById(`back`);
@@ -41,9 +42,11 @@ number.forEach((btn, i) =>
         }
     })
 );
+decimal.addEventListener(`click`, () => {decimal.disabled = true;});
 
 operator.forEach((btn, i) => 
     operator[i].addEventListener(`click`, () => {
+        decimal.disabled = false;
         if(count === 1){
             op = operator[i].getAttribute(`id`);
             display.value += operator[i].textContent;
@@ -83,6 +86,8 @@ function maths(){
                 result = a / b;
                 break;                                    
         }
+        result = result.toFixed(2);
+        decimal.disabled = false;
         display.value = result;
         count++; 
     }
@@ -90,6 +95,7 @@ function maths(){
 
 equal.addEventListener(`click`, maths);
 clear.addEventListener(`click`, () => {
+    decimal.disabled = false;
     display.value = ``;
     count = 0;
     a = ``;
@@ -102,18 +108,21 @@ back.addEventListener(`click`, () => {
 
     if(count === 3){
         b = b.substring(0, b.length - 1);
-        if(b === ``){count--;}
+        if(b.includes(`.`) === false){decimal.disabled = false;}
+        else if(b === ``){count--;}
     }
     else if(count === 2 && display.value.includes(`+`) === false
                     && display.value.includes(`-`) === false
                     && display.value.includes(`×`) === false
                     && display.value.includes(`÷`) === false){
+        if(display.value.includes(`.`) === true){decimal.disabled = true;}               
         op = ``;
         count--;
     }
     else if(count === 1){
         a =  a.substring(0, a.length - 1);
-        if(a === ``){count--;}      
+        if(a.includes(`.`) === false){decimal.disabled = false;}
+        else if(a === ``){count--;}      
     }
 });
 
