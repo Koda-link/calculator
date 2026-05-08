@@ -1,9 +1,17 @@
+body{
+    padding-top: 30px;
+    background-color: darkslategray;
+}
 .calctab{
     width: 66vh;
     height: 55vh;
     margin: auto;
+    padding: 6vh;
+    border-radius: 12px;
+    background-color: black;
+    box-shadow: 8px 15px midnightblue;
 }
-.calctab, .operator, #resdit, .number div{
+.calctab, .operator, .resdit, .number div{
     display: flex;
     flex-flow: column nowrap;
 }
@@ -14,16 +22,18 @@
 
 #display{
     flex: 1 0 19%;
-    width: 77%;
+    color: honeydew;
+    width: 75%;
     margin: 1%;
     font-size: 2.5em;
     font-family: monospace;
+    background-color: rgb(33, 44, 5);
 }
 .mainval{
     flex: 1 0 80%;
 }
 
-.operator, #resdit{
+.operator, .resdit{
     flex: 1 0 20%;
 }
 .number{
@@ -32,9 +42,23 @@
 .number div{
     flex: 1 0 33%;
 }
+.number button{
+    background-color: indigo;
+}
+.operator button{
+    background-color: darkmagenta;
+}
+.resdit button{
+    background-color: maroon;
+}
 button{
     flex: 1  0 15%; 
-    margin: 5%;
+    margin: 10%;
+    font-size: 1.2em;
+    color: aliceblue;
+    border-radius: 5px;
+    box-shadow: 3px 4px cornsilk;
+    border: none;
 }
 
 #aboveC{
@@ -44,6 +68,15 @@ button{
     margin-top: -80%;
 }
 #clear{
-    margin-left: -95%;
-    max-height: 22%;
+    margin-left: -90%;
+    max-height: 19%;
+}
+
+button:hover{
+    font-weight: bold;
+    background-color: navy;
+    box-shadow: 3px 4px hotpink;
+}
+#decimal:disabled{
+    background-color: darkslateblue;
 }
