@@ -59,19 +59,35 @@ operator.forEach((btn, i) =>
         }
         else if(count === 3 || count === 4){
             maths();
-            a = display.value;
-            op = operator[i].getAttribute(`id`);
-            display.value += operator[i].textContent;
-            count = 2;
+            if(display.value !== `you ∞ joker`){
+                a = display.value;
+                op = operator[i].getAttribute(`id`);
+                display.value += operator[i].textContent;
+                count = 2;
+            }
         }
     })
 );
 
+function clean(){
+    decimal.disabled = false;
+    display.value = ``;
+    count = 0;
+    a = ``;
+    op = ``;
+    b = ``;
+    result = ``;
+}
 function maths(){
-    if(count === 3){
-        a = Number(a);
-        b = Number(b);
-
+    a = Number(a);
+    b = Number(b);
+       
+    if(count === 3 && op === `divide` && b === 0){
+        clean();
+        result = `you ∞ joker`;
+        display.value = result;
+    }
+    else if(count === 3){
         switch(op){
             case `plus`:
                 result = a + b;
@@ -94,22 +110,15 @@ function maths(){
 };
 
 equal.addEventListener(`click`, maths);
-clear.addEventListener(`click`, () => {
-    decimal.disabled = false;
-    display.value = ``;
-    count = 0;
-    a = ``;
-    op = ``;
-    b = ``;
-    result = ``;
-});
+clear.addEventListener(`click`, clean);
 back.addEventListener(`click`, () => {
     display.value = display.value.substring(0, display.value.length - 1);
 
-    if(count === 3){
+    if(count === 4){clean();}
+    else if(count === 3){
         b = b.substring(0, b.length - 1);
         if(b.includes(`.`) === false){decimal.disabled = false;}
-        else if(b === ``){count--;}
+        if(b === ``){count--;}
     }
     else if(count === 2 && display.value.includes(`+`) === false
                     && display.value.includes(`-`) === false
@@ -122,7 +131,6 @@ back.addEventListener(`click`, () => {
     else if(count === 1){
         a =  a.substring(0, a.length - 1);
         if(a.includes(`.`) === false){decimal.disabled = false;}
-        else if(a === ``){count--;}      
+        if(a === ``){count--;}      
     }
 });
-
